@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>家計管理アプリ | 年次別子育て費用計画 2027-2049</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; color: #1a1a1a; background: #f5f5f5; line-height: 1.75; font-size: 14px; }
+header { background: #1a3a2a; color: white; padding: 36px 20px 32px; text-align: center; }
+header h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+header .meta { font-size: 0.85rem; color: #aac; }
+header .family { margin-top: 12px; font-size: 0.9rem; color: #ccd; }
+header .baby { display: inline-block; margin-top: 16px; padding: 10px 24px; background: #e8b830; color: #1a3a2a; border-radius: 20px; font-weight: 700; font-size: 0.95rem; }
+.container { max-width: 1200px; margin: 0 auto; padding: 28px 16px 60px; }
+.section { margin-bottom: 40px; }
+.section h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 6px; border-bottom: 2px solid #1a3a2a; }
+.premise-card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 20px; }
+.premise-card h3 { font-size: 0.9rem; color: #666; margin-bottom: 8px; }
+.premise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.premise-item { padding: 8px 0; }
+.premise-item .label { font-size: 0.75rem; color: #888; }
+.premise-item .value { font-size: 1rem; font-weight: 700; }
+.highlight { color: #2d8a4e; }
+.highlight2 { color: #c0392b; }
+.year-table-wrap { overflow-x: auto; }
+.year-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); font-size: 0.78rem; min-width: 1100px; }
+.year-table thead { background: #1a3a2a; color: white; }
+.year-table th, .year-table td { padding: 7px 8px; text-align: right; white-space: nowrap; }
+.year-table th:first-child, .year-table td:first-child { text-align: left; }
+.year-table th:nth-child(2), .year-table td:nth-child(2) { text-align: center; }
+.year-table tbody tr:nth-child(even) { background: #fafafa; }
+.year-table .stage-header { background: #e8f0e8; font-weight: 700; }
+.year-table .stage-header td { padding: 8px 8px; color: #1a3a2a; font-size: 0.82rem; }
+.year-table .total-row { background: #fff8e1; font-weight: 700; border-top: 2px solid #e8b830; }
+.year-table .cost-in { color: #2d8a4e; }
+.year-table .cost-out { color: #c0392b; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+.summary-card { background: white; border-radius: 8px; padding: 16px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.summary-card .card-label { font-size: 0.75rem; color: #888; margin-bottom: 2px; }
+.summary-card .card-value { font-size: 1.25rem; font-weight: 700; }
+.summary-card .card-sub { font-size: 0.78rem; color: #999; }
+.goal-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); font-size: 0.85rem; }
+.goal-table thead { background: #1a3a2a; color: white; }
+.goal-table th, .goal-table td { padding: 10px 14px; text-align: right; }
+.goal-table th:first-child, .goal-table td:first-child { text-align: left; }
+.goal-table tbody tr:nth-child(even) { background: #fafafa; }
+.goal-table .total-row { background: #fff8e1; font-weight: 700; border-top: 2px solid #e8b830; }
+.note { background: white; border-left: 3px solid #e8b830; padding: 14px 18px; margin: 16px 0; border-radius: 0 6px 6px 0; font-size: 0.85rem; color: #555; }
+.note strong { color: #1a1a1a; }
+footer { text-align: center; font-size: 0.78rem; color: #999; padding: 32px 20px; }
+.pulse { animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>子育て22年 年次計画</h1>
+  <div class="meta">福岡市在住 | 2026年7月作成 | 2027年1月11日出産予定</div>
+  <div class="family">父：給与所得者（額面350万円）｜母：個人事業主（扶養内100万円未満）｜第一子</div>
+  <div class="baby pulse">🐣 出産まであと約6ヶ月</div>
+</header>
+<div class="container">
+
+<div class="section" style="background:#fff8e1;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+  <h2 style="border-color:#e8b830;margin-top:0;">🎯 今日実行するアクション</h2>
+  <table class="goal-table">
+    <thead><tr><th>#</th><th>アクション</th><th style="text-align:right;">⏱ 所要時間</th><th>具体的な行動</th></tr></thead>
+    <tbody>
+      <tr style="background:#fff;">
+        <td style="font-weight:700;color:#e8b830;">1</td>
+        <td><strong>児童手当用の積立口座を開設</strong></td>
+        <td style="text-align:right;">15分</td>
+        <td>ネットバンキングにログインし、新規サブ口座「教育費積立」を作成。毎月の児童手当をここに自動振替する設定</td>
+      </tr>
+      <tr style="background:#fff8e1;">
+        <td style="font-weight:700;color:#e8b830;">2</td>
+        <td><strong>妊婦支援給付(第1回)の申請</strong></td>
+        <td style="text-align:right;">妊娠届出時に</td>
+        <td>妊娠届出書を区役所に提出→窓口で「伴走型相談支援事業」に登録→給付金5万円の案内を確認</td>
+      </tr>
+      <tr style="background:#fff;">
+        <td style="font-weight:700;color:#e8b830;">3</td>
+        <td><strong>加入中の健康保険で「出産育児一時金 直接支払制度」を確認</strong></td>
+        <td style="text-align:right;">10分</td>
+        <td>健康保険証を確認し、保険者（協会けんぽ/組合健保）のWebサイトで「出産育児一時金 直接支払制度」の手続きを確認。出産予定の病院にも制度利用の可否を確認</td>
+      </tr>
+      <tr style="background:#fff8e1;">
+        <td style="font-weight:700;color:#e8b830;">4</td>
+        <td><strong>ベビー用品リスト作成と予算決め</strong></td>
+        <td style="text-align:right;">30分</td>
+        <td>必要品リスト（ベビーベッド、チャイルドシート、哺乳瓶、肌着、おむつ等）を書き出し、総額の目安を出す。中古・レンタル活用も検討</td>
+      </tr>
+      <tr style="background:#fff;">
+        <td style="font-weight:700;color:#e8b830;">5</td>
+        <td><strong>出産費用の積立スケジュールを立てる</strong></td>
+        <td style="text-align:right;">10分</td>
+        <td>出産手出し11万円＋入院諸雑費＋ベビー用品初期費用の合計目安(約25〜30万円)を、残り5ヶ月(8月〜12月)で積立→月5〜6万円を別口座に移動する設定</td>
+      </tr>
+      <tr style="background:#fff8e1;">
+        <td style="font-weight:700;color:#e8b830;">6</td>
+        <td><strong>産後サポート制度の情報収集</strong></td>
+        <td style="text-align:right;">20分</td>
+        <td>福岡市の「産後ケア事業」「産前産後ヘルパー派遣」「ファミリーサポートセンター」の利用条件と料金を調べる</td>
+      </tr>
+      <tr style="background:#fff;">
+        <td style="font-weight:700;color:#e8b830;">7</td>
+        <td><strong>パートナーと将来の教育費の話をする</strong></td>
+        <td style="text-align:right;">30分</td>
+        <td>このplan.htmlを見ながら、大学までの総額目安2,180万円／児童手当積立＋別途月5千円〜1万円の積立計画を共有</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note" style="margin-top:12px;">
+    <strong>💡 今日この7つを終えれば、出産に向けたお金の基盤は完成です。</strong>あとは出産後、児童手当の認定請求（出生後15日以内）とおむつ定期便の登録を忘れずに。
+  </div>
+</div>
+
+
+<div class="section">
+  <h2>あなたの家計の前提条件</h2>
+  <div class="premise-card">
+    <div class="premise-grid">
+      <div class="premise-item"><div class="label">旦那さん年収（額面）</div><div class="value">350万円</div></div>
+      <div class="premise-item"><div class="label">妻 年収</div><div class="value">扶養内 100万円未満</div></div>
+      <div class="premise-item"><div class="label">世帯年収 合計</div><div class="value">約450〜480万円</div></div>
+      <div class="premise-item"><div class="label">市民税所得割額（旦那）</div><div class="value highlight">62,600円</div></div>
+      <div class="premise-item"><div class="label">福岡市 保育料階層</div><div class="value highlight">D2（月22,600円）</div></div>
+      <div class="premise-item"><div class="label">保育園入園</div><div class="value">1歳児クラス（2028年4月〜）</div></div>
+      <div class="premise-item"><div class="label">出産予定日</div><div class="value highlight2">2027年1月11日</div></div>
+      <div class="premise-item"><div class="label">大学想定</div><div class="value">私立文系・自宅通学</div></div>
+    </div>
+  </div>
+  <div class="note">
+    <strong>前回の試算（年収450万円・D5階層）と比べて</strong>、旦那さんの所得割が62,600円と低いため、保育料が月22,600円（前回31,900円→<strong>月9,300円お得</strong>）に抑えられています。また高校生等奨学給付金（年50,670円）の受給資格も維持できています。
+  </div>
+</div>
+
+<div class="section">
+  <h2>年次キャッシュフロー（2026年度〜2048年度）</h2>
+  <div class="year-table-wrap">
+  <table class="year-table">
+    <thead><tr><th>年度</th><th>年齢</th><th>児童手当</th><th>保育料</th><th>副食費</th><th>生活費</th><th>学校費</th><th>塾代</th><th>年間支出</th><th>特記事項</th></tr></thead>
+    <tbody>
+      <tr class="stage-header"><td colspan="10">妊娠〜出産準備（2026年7月〜12月）</td></tr>
+      <tr><td>2026</td><td>0歳</td><td class="cost-in">+90,000</td><td>0</td><td>0</td><td>450,000</td><td>0</td><td>0</td><td class="cost-out">360,000</td><td>出産育児一時金+500,000／妊婦支援給付(2回)+100,000／応援給付金+30,000</td></tr>
+      <tr class="stage-header"><td colspan="10">出産・乳児期（2027年1月〜）</td></tr>
+      <tr><td>2027</td><td>0→1</td><td class="cost-in">+180,000</td><td>0</td><td>0</td><td>600,000</td><td>0</td><td>0</td><td class="cost-out">820,000</td><td>出産費用490,000(一時金充当)＋健診12万円／おむつ定期便 月2,000円相当</td></tr>
+      <tr class="stage-header"><td colspan="10">保育園期（1〜2歳）</td></tr>
+      <tr><td>2028</td><td>1→2</td><td class="cost-in">+180,000</td><td>271,200</td><td>0</td><td>600,000</td><td>0</td><td>0</td><td class="cost-out">691,200</td><td>4月〜1歳児クラス入園（月22,600×12）</td></tr>
+      <tr><td>2029</td><td>2→3</td><td class="cost-in">+180,000</td><td>271,200</td><td>0</td><td>600,000</td><td>0</td><td>0</td><td class="cost-out">691,200</td><td>2歳児クラス</td></tr>
+      <tr class="stage-header"><td colspan="10">幼児教育無償化期（3〜5歳）</td></tr>
+      <tr><td>2030</td><td>3→4</td><td class="cost-in">+120,000</td><td>0</td><td>54,000</td><td>720,000</td><td>0</td><td>0</td><td class="cost-out">654,000</td><td>幼児教育無償化。副食費 月4,500</td></tr>
+      <tr><td>2031</td><td>4→5</td><td class="cost-in">+120,000</td><td>0</td><td>54,000</td><td>720,000</td><td>0</td><td>0</td><td class="cost-out">654,000</td><td></td></tr>
+      <tr><td>2032</td><td>5→6</td><td class="cost-in">+120,000</td><td>0</td><td>54,000</td><td>720,000</td><td>0</td><td>0</td><td class="cost-out">654,000</td><td></td></tr>
+      <tr class="stage-header"><td colspan="10">小学生期（6〜11歳）※給食費は福岡市無償化</td></tr>
+      <tr><td>2033</td><td>6→7</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>830,000</td><td>60,000</td><td>60,000</td><td class="cost-out">830,000</td><td>小学校入学。給食費無償化</td></tr>
+      <tr><td>2034</td><td>7→8</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>830,000</td><td>60,000</td><td>60,000</td><td class="cost-out">830,000</td><td></td></tr>
+      <tr><td>2035</td><td>8→9</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>830,000</td><td>60,000</td><td>60,000</td><td class="cost-out">830,000</td><td></td></tr>
+      <tr><td>2036</td><td>9→10</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>830,000</td><td>60,000</td><td>120,000</td><td class="cost-out">890,000</td><td>習い事増加（月1万円）</td></tr>
+      <tr><td>2037</td><td>10→11</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>830,000</td><td>60,000</td><td>120,000</td><td class="cost-out">890,000</td><td></td></tr>
+      <tr><td>2038</td><td>11→12</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>830,000</td><td>60,000</td><td>120,000</td><td class="cost-out">890,000</td><td></td></tr>
+      <tr class="stage-header"><td colspan="10">中学生期（12〜14歳）</td></tr>
+      <tr><td>2039</td><td>12→13</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>980,000</td><td>130,000</td><td>300,000</td><td class="cost-out">1,290,000</td><td>中学校入学。塾代増加（月2.5万）</td></tr>
+      <tr><td>2040</td><td>13→14</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>980,000</td><td>130,000</td><td>300,000</td><td class="cost-out">1,290,000</td><td></td></tr>
+      <tr><td>2041</td><td>14→15</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>980,000</td><td>130,000</td><td>300,000</td><td class="cost-out">1,290,000</td><td></td></tr>
+      <tr class="stage-header"><td colspan="10">高校生期（15〜17歳）※就学支援金で授業料全額免除</td></tr>
+      <tr><td>2042</td><td>15→16</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>1,000,000</td><td>160,000</td><td>300,000</td><td class="cost-out">1,340,000</td><td>高校入学。入学金・施設費等＋制服等で約60万円の初期費用</td></tr>
+      <tr><td>2043</td><td>16→17</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>1,000,000</td><td>160,000</td><td>300,000</td><td class="cost-out">1,340,000</td><td></td></tr>
+      <tr><td>2044</td><td>17→18</td><td class="cost-in">+120,000</td><td>0</td><td>0</td><td>1,000,000</td><td>160,000</td><td>300,000</td><td class="cost-out">1,340,000</td><td>児童手当は18歳年度末で終了</td></tr>
+      <tr class="stage-header"><td colspan="10">大学期（18〜21歳・私立文系・自宅通学）</td></tr>
+      <tr><td>2045</td><td>18→19</td><td>0</td><td>0</td><td>0</td><td>500,000</td><td>1,000,000</td><td>0</td><td class="cost-out">1,500,000</td><td>大学入学。入学金24万＋授業料等76万</td></tr>
+      <tr><td>2046</td><td>19→20</td><td>0</td><td>0</td><td>0</td><td>500,000</td><td>815,000</td><td>0</td><td class="cost-out">1,315,000</td><td>大学2年</td></tr>
+      <tr><td>2047</td><td>20→21</td><td>0</td><td>0</td><td>0</td><td>500,000</td><td>815,000</td><td>0</td><td class="cost-out">1,315,000</td><td>大学3年</td></tr>
+      <tr><td>2048</td><td>21→22</td><td>0</td><td>0</td><td>0</td><td>500,000</td><td>815,000</td><td>0</td><td class="cost-out">1,315,000</td><td>大学4年。就職活動費別途</td></tr>
+      <tr class="total-row"><td colspan="2"><strong>22年間 累計</strong></td><td class="cost-in"><strong>+1,980,000</strong></td><td><strong>542,400</strong></td><td><strong>162,000</strong></td><td><strong>16,810,000</strong></td><td><strong>4,110,000</strong></td><td><strong>2,160,000</strong></td><td class="cost-out"><strong>23,764,400</strong></td><td>児童手当差引後 実質負担 約2,180万円</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note" style="margin-top:12px;">
+    <strong>※注意</strong> 2026年度は7月〜12月の半年分（児童手当も半年分）。出産育児一時金50万円と妊婦支援給付10万円は収入側に計上せず、出産費用から差し引いています。実質的な出産手出しは約11万円（分娩費49万＋健診12万 − 一時金50万）。
+  </div>
+</div>
+
+<div class="section">
+  <h2>ステージ別 実質負担額サマリー</h2>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="card-label">出産〜乳幼児期（0〜5歳）</div><div class="card-value">326万円</div><div class="card-sub">費用438万円 − 支援112万円</div></div>
+    <div class="summary-card"><div class="card-label">小中学校（6〜14歳）</div><div class="card-value">891万円</div><div class="card-sub">費用999万円 − 児童手当108万円</div></div>
+    <div class="summary-card"><div class="card-label">私立高校（15〜17歳）</div><div class="card-value">437万円</div><div class="card-sub">費用573万円 − 支援136万円</div></div>
+    <div class="summary-card"><div class="card-label">私立大学 文系（18〜21歳）</div><div class="card-value" style="color:#c0392b;">545万円</div><div class="card-sub">支援対象外。学費のみ</div></div>
+    <div class="summary-card" style="border:2px solid #e8b830;"><div class="card-label">22年間 実質負担総額</div><div class="card-value" style="font-size:1.4rem;color:#c0392b;">2,180万円</div><div class="card-sub">児童手当総額198万円差引後</div></div>
+  </div>
+  <div class="note">
+    <strong>前回の試算（年収450万円・D5階層）との比較：</strong> 保育料がD2階層（月22,600円）になったことで、乳幼児期の負担が約28万円減少し、22年間総額も約2,500万円→<strong>2,180万円</strong>に改善しています。
+  </div>
+</div>
+
+<div class="section">
+  <h2>年間貯蓄目標と積立計画</h2>
+  <div class="note">
+    <strong>基本戦略：</strong>児童手当（0〜18歳で総額198万円）は全額使わずに積み立て、大学費用の約36%をカバー。不足分は毎月の積立で補填します。
+  </div>
+  <table class="goal-table">
+    <thead><tr><th>ステージ</th><th>期間</th><th>児童手当（年額）</th><th style="text-align:right;">うち積立分（年額）</th><th style="text-align:right;">別途積立（月額）</th><th style="text-align:right;">目標貯蓄残高</th></tr></thead>
+    <tbody>
+      <tr><td>出産〜2歳</td><td>2027.01〜2029.12</td><td>180,000</td><td style="text-align:right;">180,000</td><td style="text-align:right;">5,000</td><td style="text-align:right;font-weight:700;">72万円</td></tr>
+      <tr><td>3〜5歳</td><td>2030.01〜2033.03</td><td>120,000</td><td style="text-align:right;">120,000</td><td style="text-align:right;">5,000</td><td style="text-align:right;font-weight:700;">126万円</td></tr>
+      <tr><td>小学生</td><td>2033.04〜2039.03</td><td>120,000</td><td style="text-align:right;">120,000</td><td style="text-align:right;">10,000</td><td style="text-align:right;font-weight:700;">270万円</td></tr>
+      <tr><td>中学生</td><td>2039.04〜2042.03</td><td>120,000</td><td style="text-align:right;">120,000</td><td style="text-align:right;">10,000</td><td style="text-align:right;font-weight:700;">348万円</td></tr>
+      <tr><td>高校生</td><td>2042.04〜2045.03</td><td>120,000</td><td style="text-align:right;">120,000</td><td style="text-align:right;">10,000</td><td style="text-align:right;font-weight:700;">426万円</td></tr>
+      <tr class="total-row"><td colspan="3"><strong>大学入学時（2045年4月）の貯蓄残高</strong></td><td colspan="2" style="text-align:right;font-size:1.1rem;color:#c0392b;"><strong>約426万円</strong></td><td>大学4年間総額545万円の約78%をカバー</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:16px;">
+    <strong>残りの不足分（約119万円）の補填方法：</strong>
+    <ul style="margin:8px 0 0 16px;font-size:0.85rem;color:#555;">
+      <li>お年玉・各種祝い金の積立（18年間で約50〜80万円想定）</li>
+      <li>妻の扶養内収入の一部を教育費積立に回す（月5,000円×22年＝132万円）</li>
+      <li>JASSO奨学金（第一種・無利子）の活用（月2〜5万円借入、卒業後返済）</li>
+      <li>大学在学中のアルバイト収入（月3〜5万円）で生活費の一部を賄う</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <h2>2026年〜2027年の実行計画（今すぐやること）</h2>
+  <table class="goal-table">
+    <thead><tr><th>時期</th><th>アクション</th><th style="text-align:right;">見込額</th><th>詳細</th></tr></thead>
+    <tbody>
+      <tr style="background:#fff8e1;"><td><strong>今すぐ</strong></td><td>児童手当用の積立口座を開設</td><td style="text-align:right;">—</td><td>メインバンクに目的別口座を作り、児童手当を全額ここに自動振替</td></tr>
+      <tr><td>2026年7月〜8月</td><td>妊婦支援給付（第1回）申請</td><td class="cost-in" style="text-align:right;">+50,000</td><td>妊娠届出時に福岡市の伴走型相談支援事業に登録</td></tr>
+      <tr><td>2026年8月〜12月</td><td>出産費用の積立</td><td class="cost-out" style="text-align:right;">月3万円×5ヶ月=15万円</td><td>出産手出し11万円＋入院諸雑費・ベビー用品初期費用をカバー</td></tr>
+      <tr><td>2027年1月</td><td>出産・出産育児一時金受給</td><td class="cost-in" style="text-align:right;">+500,000</td><td>健康保険から直接支払制度の利用を推奨（窓口負担差額のみ）</td></tr>
+      <tr><td>2027年1月〜2月</td><td>妊婦支援給付（第2回）受給</td><td class="cost-in" style="text-align:right;">+50,000</td><td>出産後の面談時に受給</td></tr>
+      <tr><td>2027年1月〜</td><td>児童手当 受給開始</td><td class="cost-in" style="text-align:right;">月15,000</td><td>出生後15日以内に現住所の市区町村に認定請求</td></tr>
+      <tr><td>2027年1月〜</td><td>おむつ定期便 登録</td><td style="text-align:right;">月2,000円相当</td><td>福岡市「おむつと安心定期便」へ登録（0〜3歳誕生月まで36回）</td></tr>
+      <tr><td>2027年4月〜</td><td>子育て応援給付金 申請</td><td class="cost-in" style="text-align:right;">+30,000</td><td>国2万円＋福岡県1万円（2026年度重点支援交付金）</td></tr>
+      <tr><td>2027年4月</td><td>保育園申込（翌年4月入園向け）</td><td style="text-align:right;">—</td><td>福岡市の保育園一斉申込（1歳児クラス・2028年4月入園）</td></tr>
+      <tr style="background:#fff8e1;"><td><strong>2027年内</strong></td><td><strong>積立開始：月5,000円</strong></td><td class="cost-out" style="text-align:right;"><strong>年60,000</strong></td><td>児童手当とは別に、毎月5,000円を教育費積立に自動振替</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:16px;">
+    <strong>2026年7月〜2027年3月の家計シミュレーション：</strong>
+    <br>収入側：妊婦支援給付10万円＋応援給付金3万円＋児童手当（1〜3月）45,000円＝<strong>175,000円</strong>
+    <br>支出側：出産手出し11万円＋健診超過分12万円＋ベビー用品初期15万円＋生活費半年分45万円＝<strong>83万円</strong>
+    <br>差引：<strong>約65.5万円の持ち出し</strong>（出産一時金50万円は直接支払制度で窓口負担軽減のため、実質的なキャッシュアウトは少ない）
+  </div>
+</div>
+
+<footer>
+  2026年7月作成 | 福岡市在住・第一子・世帯年収約450万円 | 出産予定日 2027年1月11日<br>
+  本計画は2026年時点の制度に基づく推計です。法改正や物価変動により実際の金額は変動します。
+</footer>
+
+</div>
+</body>
+</html>
+
